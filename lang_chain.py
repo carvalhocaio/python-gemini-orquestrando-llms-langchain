@@ -63,7 +63,7 @@ template_resposta = PromptTemplate(
     partial_variables={"formato_saida": parser_json_imagem.get_format_instructions()},
 )
 
-cadeia_resumo = template_resposta | llm_gemini | StrOutputParser()
+cadeia_resumo = template_resposta | llm_gemini | parser_json_imagem
 cadeia_completa = cadeia_analise_imagem | cadeia_resumo
 
 resposta = cadeia_completa.invoke({"imagem_informada": imagem})
