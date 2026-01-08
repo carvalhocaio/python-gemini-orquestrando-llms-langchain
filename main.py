@@ -10,6 +10,12 @@ def main():
     resposta = orquestrador.invoke({"input": pergunta})
     print(resposta)
 
+    print("=" * 100)
+
+    pergunta = "Gostaria que você me explicasse como funcionam os desviios condicionais"
+    resposta = orquestrador.invoke({"input": pergunta})
+    print(resposta)
+
 
 if __name__ == "__main__":
     main()

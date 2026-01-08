@@ -25,11 +25,6 @@ class FerramentaAnalisadoraImagem(BaseTool):
         caminho_imagem = acao.get("nome_imagem", "")
         llm_gemini = ChatGoogleGenerativeAI(api_key=GEMINI_API_KEY, model=GEMINI_FLASH)
 
-        resposta = llm_gemini.invoke(
-            "Quais canais de Youtube você recomenda para que eu possa saber mais a respeito de smartphones?"
-        )
-        print("Gemini: ", resposta.content)
-
         imagem = encode_image(f"dados/{caminho_imagem}")
         template_analisador = ChatPromptTemplate.from_messages(
             [
