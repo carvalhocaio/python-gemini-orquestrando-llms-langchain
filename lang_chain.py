@@ -1,10 +1,10 @@
 from langchain_google_genai import ChatGoogleGenerativeAI
-from langchain_community.chat_models import ChatMaritalk
-from my_models import GEMINI_FLASH, MARITACA_SABIA
-from my_keys import GEMINI_API_KEY, MARITACA_API_KEY
+from my_models import GEMINI_FLASH
+from my_keys import GEMINI_API_KEY
 from my_helper import encode_image
 from langchain_core.prompts import ChatPromptTemplate, PromptTemplate
-from langchain_core.output_parsers import StrOutputParser
+from langchain_core.output_parsers import StrOutputParser, JsonOutputParser
+from detalhes_imagem_modelo import DetalhesImagemModelo
 from langchain_core.globals import set_debug
 
 set_debug(True)
@@ -15,14 +15,6 @@ resposta = llm_gemini.invoke(
     "Quais canais de Youtube você recomenda para que eu possa saber mais a respeito de smartphones?"
 )
 print("Gemini: ", resposta.content)
-
-llm_maritalk = ChatMaritalk(api_key=MARITACA_API_KEY, model=MARITACA_SABIA)
-
-resposta = llm_maritalk.invoke(
-    "Quais canais de Youtube você recomenda para que eu possa saber mais a respeito de smartphones?"
-)
-print("-" * 25)
-print("Maritaca: ", resposta.content)
 
 imagem = encode_image("dados/exemplo_grafico.jpg")
 template_analisador = ChatPromptTemplate.from_messages(
@@ -52,6 +44,7 @@ template_analisador = ChatPromptTemplate.from_messages(
     ]
 )
 
+parser_json_imagem = JsonOutputParser(pydantic_object=DetalhesImagemModelo)
 cadeia_analise_imagem = template_analisador | llm_gemini | StrOutputParser()
 template_resposta = PromptTemplate(
     template="""
@@ -62,14 +55,16 @@ template_resposta = PromptTemplate(
 
     # O Resultado da imagem
     {resposta_cadeia_analise_imagem}
+    
+    # FORMATO DE SAÍDA
+    {formato_saida}
     """,
     input_variables=["resposta_cadeia_analise_imagem"],
+    partial_variables={"formato_saida": parser_json_imagem.get_format_instructions()},
 )
 
-llm_maritaca = ChatMaritalk(api_key=MARITACA_API_KEY, model=MARITACA_SABIA)
-cadeia_resumo = template_resposta | llm_maritaca | StrOutputParser()
-
+cadeia_resumo = template_resposta | llm_gemini | StrOutputParser()
 cadeia_completa = cadeia_analise_imagem | cadeia_resumo
 
-responta = cadeia_completa.invoke({"imagem_informada": imagem})
+resposta = cadeia_completa.invoke({"imagem_informada": imagem})
 print(resposta)
