@@ -19,16 +19,16 @@ This project demonstrates the creation of a **ReAct orchestrator agent** using L
 ## How it works
 
 ```
-                        ┌─────────────────────────┐
+                        ┌──────────────────────────┐
                         │   OrchestratorAgent      │
                         │  (create_react_agent)    │
                         └────────────┬─────────────┘
                                      │ decides which tool to use
                  ┌───────────────────┴───────────────────┐
-                 ▼                                        ▼
+                 ▼                                       ▼
       ┌─────────────────────┐                 ┌───────────────────────┐
-      │  ImageAnalyzerTool   │                 │    ExplainerTool      │
-      │  (Gemini Vision)     │                 │   (Maritaca Sabiá)    │
+      │  ImageAnalyzerTool  │                 │     ExplainerTool     │
+      │  (Gemini Vision)    │                 │    (Maritaca Sabiá)   │
       └─────────────────────┘                 └───────────────────────┘
 ```
 
