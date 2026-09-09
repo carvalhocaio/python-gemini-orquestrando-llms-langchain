@@ -1,55 +1,55 @@
-# Projeto de Orquestração de LLMs com LangChain e Gemini
+# LLM Orchestration Project with LangChain and Gemini
 
-Este projeto demonstra a criação de um agente orquestrador utilizando LangChain e o modelo de linguagem Gemini da Google. O agente é capaz de utilizar diferentes ferramentas para executar tarefas, como análise de imagens e explicações de conceitos.
+This project demonstrates the creation of an orchestrator agent using LangChain and Google's Gemini language model. The agent is able to use different tools to perform tasks, such as image analysis and concept explanations.
 
-## Tecnologias Utilizadas
+## Technologies Used
 
 - **Python 3.12**
-- **LangChain**: Framework para desenvolvimento de aplicações com modelos de linguagem.
-- **Google Gemini**: Modelo de linguagem da Google (especificamente o `gemini-flash`).
-- **python-dotenv**: Para gerenciamento de chaves de API em variáveis de ambiente.
+- **LangChain**: Framework for building applications with language models.
+- **Google Gemini**: Google's language model (specifically `gemini-flash`).
+- **python-dotenv**: For managing API keys via environment variables.
 
-## O que foi abordado
+## What was covered
 
-- **Criação de um agente orquestrador**: O `orquestrador.py` centraliza a lógica do agente, utilizando o `create_react_agent` do LangChain.
-- **Definição e uso de ferramentas (Tools)**:
-    - `ferramenta_analisadora_imagem.py`: Uma ferramenta customizada para analisar o conteúdo de imagens.
-    - `ferramenta_explicadora.py`: Uma ferramenta para fornecer explicações sobre um determinado assunto.
-- **Integração com a API do Gemini**: A conexão com o modelo Gemini é feita através da biblioteca `langchain-google-genai`.
-- **Execução de tarefas**: O `main.py` mostra exemplos de como invocar o agente para realizar diferentes tarefas, como analisar uma imagem local e solicitar uma explicação.
+- **Creating an orchestrator agent**: `orchestrator.py` centralizes the agent logic, using LangChain's `create_react_agent`.
+- **Defining and using tools**:
+    - `image_analyzer_tool.py`: A custom tool for analyzing image content.
+    - `explainer_tool.py`: A tool for providing explanations about a given subject.
+- **Integration with the Gemini API**: The connection to the Gemini model is made through the `langchain-google-genai` library.
+- **Task execution**: `main.py` shows examples of how to invoke the agent to perform different tasks, such as analyzing a local image and requesting an explanation.
 
-## Como executar
+## How to run
 
-1. **Clone o repositório:**
+1. **Clone the repository:**
    ```bash
-   git clone https://github.com/carvalhocaio/python-gemini-orquestrando-llms-langchain
-   cd python-gemini-orquestrando-llms-langchain
+   git clone https://github.com/carvalhocaio/python-gemini-orchestrating-llms-langchain
+   cd python-gemini-orchestrating-llms-langchain
    ```
 
-2. **Crie um ambiente virtual e instale as dependências com UV:**
+2. **Create a virtual environment and install the dependencies with UV:**
    ```bash
    uv venv
    source .venv/bin/activate
    uv sync
    ```
-   *Nota: O comando `uv sync` sincroniza as dependências do `pyproject.toml` com o ambiente virtual.*
+   *Note: The `uv sync` command syncs the dependencies from `pyproject.toml` with the virtual environment.*
 
-3. **Configure suas chaves de API:**
-   - Crie um arquivo chamado `.env` na raiz do projeto.
-   - Adicione sua chave da API do Gemini ao arquivo. Você pode gerar uma chave no [Google AI Studio](https://aistudio.google.com/app/apikey).
+3. **Set up your API keys:**
+   - Create a file named `.env` in the project root.
+   - Add your Gemini API key to the file. You can generate a key at [Google AI Studio](https://aistudio.google.com/app/apikey).
      ```
-     GEMINI_API_KEY="SUA_CHAVE_API_AQUI"
+     GEMINI_API_KEY="YOUR_API_KEY_HERE"
      ```
-   - O projeto atualmente utiliza apenas a API do Gemini. Caso queira estender para outros modelos, como o da Maritaca, você pode adicionar a chave correspondente aqui. Gere sua chave em [Maritaca AI](https://maritaca.ai/).
+   - The project currently only uses the Gemini API. If you want to extend it to other models, such as Maritaca's, you can add the corresponding key here. Generate your key at [Maritaca AI](https://maritaca.ai/).
      ```
-     MARITACA_API_KEY="SUA_CHAVE_API_AQUI"
+     MARITACA_API_KEY="YOUR_API_KEY_HERE"
      ```
-   - O arquivo `my_keys.py` está configurado para ler estas variáveis de ambiente.
+   - The `my_keys.py` file is set up to read these environment variables.
 
-4. **Execute o projeto:**
-   O arquivo `main.py` contém exemplos de uso do agente. Para executá-lo:
+4. **Run the project:**
+   The `main.py` file contains usage examples for the agent. To run it:
    ```bash
    python main.py
    ```
 
-   Você verá no console a saída do agente analisando a imagem `dados/exemplo_grafico.jpg` e, em seguida, explicando o que são desvios condicionais.
+   You'll see console output of the agent analyzing the `data/example_chart.jpg` image, followed by an explanation of what conditional branching is.

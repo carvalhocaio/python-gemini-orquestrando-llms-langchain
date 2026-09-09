@@ -1,5 +1,5 @@
 [project]
-name = "python-gemini-orquestrando-llms-langchain"
+name = "python-gemini-orchestrating-llms-langchain"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"

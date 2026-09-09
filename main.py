@@ -1,20 +1,20 @@
 from langchain_classic.agents import AgentExecutor
-from orquestrador import AgenteOrquestrador
+from orchestrator import OrchestratorAgent
 
 
 def main():
-    agente = AgenteOrquestrador()
-    orquestrador = AgentExecutor(agent=agente.agente, tools=agente.tools, verbose=True)
+    agent = OrchestratorAgent()
+    orchestrator = AgentExecutor(agent=agent.agent, tools=agent.tools, verbose=True)
 
-    pergunta = "Faça uma análise de imagem exemplo_grafico.jpg"
-    resposta = orquestrador.invoke({"input": pergunta})
-    print(resposta)
+    question = "Analyze the image example_chart.jpg"
+    answer = orchestrator.invoke({"input": question})
+    print(answer)
 
     print("=" * 100)
 
-    pergunta = "Gostaria que você me explicasse como funcionam os desviios condicionais"
-    resposta = orquestrador.invoke({"input": pergunta})
-    print(resposta)
+    question = "I'd like you to explain how conditional branching works"
+    answer = orchestrator.invoke({"input": question})
+    print(answer)
 
 
 if __name__ == "__main__":
